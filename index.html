@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ffd6e7,#ffe9f3,#fff6fb);
+  background-size:400% 400%;
+  animation:gradientMove 12s ease infinite;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.card{
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+  max-width:500px;
+  animation:fadeIn 2s ease, floatCard 6s ease-in-out infinite;
+  position:relative;
+  z-index:2;
+}
+
+@keyframes floatCard{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  color:#ff4f81;
+  font-size:2.5rem;
+  margin-bottom:15px;
+  text-shadow:0 3px 10px rgba(255,79,129,0.3);
+}
+
+p{
+  color:#555;
+  font-size:1.1rem;
+  margin-bottom:20px;
+  line-height:1.6;
+}
+
+button{
+  background:#ff4f81;
+  border:none;
+  color:white;
+  padding:12px 25px;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 5px 15px rgba(255,79,129,0.4);
+}
+
+button:hover{
+  transform:scale(1.1);
+  background:#ff2f6d;
+  box-shadow:0 8px 25px rgba(255,79,129,0.6);
+}
+
+.hidden{
+  display:none;
+  margin-top:20px;
+  animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* FOTO */
+.photo{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:50%;
+  margin:15px auto;
+  display:block;
+  box-shadow:0 10px 25px rgba(255,79,129,0.4);
+  transition:.4s;
+}
+
+.photo:hover{
+  transform:scale(1.05);
+}
+
+/* HEART */
+.heart{
+  position:absolute;
+  color:#ff7aa2;
+  animation:float 6s linear infinite;
+  font-size:20px;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) scale(1);opacity:1}
+  100%{transform:translateY(-10vh) scale(1.5);opacity:0}
+}
+
+footer{
+  margin-top:20px;
+  font-size:0.9rem;
+  color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Happy Birthday 💖</h1>
+
+<p>
+Tau ga? hari ini itu hari paling spesial, karena dunia pernah menghadirkan seseorang yang membuat hidupku jadi lebih berwarna ✨
+</p>
+
+<button onclick="showMessage()">Klik di sini 🎁</button>
+
+<div id="message" class="hidden">
+
+<img src="foto.jpeg" class="photo">
+
+<p>
+Selamat ulang tahun ya sayangkuuu maniskuuu cintakuuu ❤️<br><br>
+Semoga kamu selalu bahagia, sehat, dan semua impian kamu tercapai.
+Terima kasih sudah hadir di hidupku dan membuat hari-hariku lebih indah.
+<br><br>
+Aku punya sesuatu lagi buat kamu...
+</p>
+
+<button onclick="showNext()">Lanjut lagi 💌</button>
+
+</div>
+
+<div id="nextMessage" class="hidden">
+
+<p>
+Sejak kenal kamu hidupku jadi lebih seru dan penuh warna.
+Senyummu selalu jadi alasan aku semangat setiap hari.
+<br><br>
+Aku harap di ulang tahun kamu ini,
+aku masih bisa bikin kamu ketawa, bahagia,
+dan nemenin kamu lama banget 🤍✨
+</p>
+
+<footer>
+— Dari orang yang selalu sayang kamu 💕
+</footer>
+
+</div>
+
+</div>
+
+<script>
+
+function showMessage(){
+  document.getElementById('message').classList.remove('hidden');
+}
+
+function showNext(){
+  document.getElementById('nextMessage').classList.remove('hidden');
+}
+
+/* animasi hati */
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML='❤';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.animationDuration=(Math.random()*3+3)+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
